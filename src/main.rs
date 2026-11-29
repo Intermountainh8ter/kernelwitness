@@ -177,6 +177,24 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free simulation of McNemar detection of a planted flip under
+    /// symmetric cache-induced label divergence.
+    CacheDiverge {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 4000)]
+        replicates: usize,
+        #[arg(long, default_value_t = 300)]
+        items: usize,
+        #[arg(long, default_value_t = 0.04)]
+        rate: f64,
+        #[arg(long, value_delimiter = ',')]
+        divergences: Vec<f64>,
+        #[arg(long, default_value_t = 0.05)]
+        alpha: f64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free simulation of the minimum detectable one-directional flip
     /// rate for a paired-bootstrap test at several item counts.
     BudgetSim {
@@ -520,6 +538,40 @@ fn main() -> anyhow::Result<()> {
                 .duration_since(std::time::UNIX_EPOCH)?
                 .as_secs();
             let r = kernelwitness::nsweep::simulate(seed, replicates, &ns, rate, background, alpha);
+            let mut v = serde_json::to_value(&r)?;
+            let o = v.as_object_mut().unwrap();
+            o.insert("seed".into(), seed.into());
+            o.insert(
+                "provenance".into(),
+                serde_json::json!({
+                    "started_at": iso_utc(started),
+                    "seeds": [seed],
+                    "command": std::env::args().collect::<Vec<_>>().join(" "),
+                    "hardware": format!("{}-{} cpu, no gpu", std::env::consts::OS, std::env::consts::ARCH),
+                    "wall_s": t0.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded xorshift PRNG inside the component", "license": "MIT (own code, no external data)"}],
+                }),
+            );
+            if let Some(d) = out.parent() {
+                std::fs::create_dir_all(d)?;
+            }
+            std::fs::write(&out, serde_json::to_string_pretty(&v)? + "\n")?;
+            println!("{}", serde_json::to_string_pretty(&v)?);
+        }
+        Cmd::CacheDiverge {
+            seed,
+            replicates,
+            items,
+            rate,
+            divergences,
+            alpha,
+            out,
+        } => {
+            let t0 = std::time::Instant::now();
+            let started = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let r = kernelwitness::cachediverge::simulate(seed, replicates, items, &divergences, rate, alpha);
             let mut v = serde_json::to_value(&r)?;
             let o = v.as_object_mut().unwrap();
             o.insert("seed".into(), seed.into());

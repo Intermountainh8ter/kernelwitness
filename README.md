@@ -72,6 +72,15 @@ version differs.
   positions, share_in_lowest_margin_decile 1.0 and 0 flips in the same-order
   control (hypothesis: at least 0.90, control zero, met). Synthetic data only.
 
+- CLI: `kernelwitness cache-diverge`, a seeded simulation of how symmetric
+  cache-induced label divergence erodes an exact paired (McNemar) test for a
+  planted one-directional flip of 0.04 on 300 paired prompts. Result
+  `results/998-cache-diverge.json`: detection_rate_at_divergence_0p00 0.98175,
+  detection_rate_at_divergence_0p30 0.198, and
+  control_false_alarm_rate_at_divergence_0p30 0.038 (hypothesis: 0.10 to 0.40
+  at divergence 0.30, at least 0.95 at 0.0, control at or below 0.05, met).
+  Synthetic data only.
+
 - CLI: `kernelwitness power-sim`, a seeded simulation of the power of an exact
   paired (McNemar) test to detect a planted one-directional label flip rate on
   a 55-item set. Result `results/964-flip-power.json`:

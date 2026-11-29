@@ -105,3 +105,15 @@ Expected: detection_rate_at_n_300 between 0.40 and 0.90, increasing monotonicall
 Falsifier: detection_rate_at_n_300 below 0.40 or above 0.90, or detection at n=55 at or above 0.10, or control false alarm above 0.05.
 
 Run: cargo run --locked -q --release -- n-sweep --seed 7 --replicates 4000 --rate 0.02 --background 0.01 --alpha 0.05 --ns 55,100,200,300,500,1000 --out results/997-n-sweep.json
+
+## 2026-11-29T19:23:40Z cache-diverge proposal:7663b0704222a36774fa2d915c5ad356fd6678492047ce6ad2e77d0b3daab8d8
+
+Hypothesis: with 300 paired prompts, a planted one-directional flip rate of 0.04, symmetric cache-induced divergence rates (total discordant mass split evenly between the two directions) swept over 0.0, 0.05, 0.10, 0.20, 0.30 and 4000 seeded replicates per cell, the exact paired test detects the planted flip in at least 0.95 of replicates at divergence 0.0 and in between 0.10 and 0.40 of replicates at divergence 0.30, and the zero-planted control at divergence 0.30 has false-alarm rate at or below 0.05.
+
+Metric: /detection_rate_at_divergence_0p30 in results/998-cache-diverge.json.
+
+Expected: detection_rate_at_divergence_0p30 between 0.10 and 0.40, from at least 0.95 at divergence 0.0, decreasing monotonically with divergence.
+
+Falsifier: detection_rate_at_divergence_0p30 below 0.10 or above 0.40, detection at divergence 0.0 below 0.95, non-monotone decline, or control false alarm above 0.05.
+
+Run: cargo run --locked -q --release -- cache-diverge --seed 7 --replicates 4000 --items 300 --rate 0.04 --divergences 0.0,0.05,0.10,0.20,0.30 --alpha 0.05 --out results/998-cache-diverge.json

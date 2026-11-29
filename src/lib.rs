@@ -6,6 +6,7 @@
 //! compared.
 
 pub mod budgetsim;
+pub mod cachediverge;
 pub mod cachesim;
 pub mod flipsim;
 pub mod hashsim;
