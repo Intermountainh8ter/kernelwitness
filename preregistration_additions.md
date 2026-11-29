@@ -57,3 +57,15 @@ Expected: argmax flip rate overall below 0.01 (zero allowed); control flips equa
 Falsifier: argmax flip rate of 0.01 or more, any flip or nonzero logit difference in the same-chunking control, or a max abs logit difference of exactly 0.0 between hit and miss orders.
 
 Run: cargo run --locked -q --release -- cache-sim --seed 7 --positions 20000 --hidden 2048 --gap-mean 0.05 --chunk-hit 64 --chunk-miss 192 --out results/833-cache-flip.json
+
+## 2026-11-29T16:25:34Z flip-power proposal:d1a66353518d2eae29f3e1342b528c7d456390b055efb7762edc7d4e066dccb0
+
+Hypothesis: with 55 items, a planted one-directional flip rate swept over 0.02 to 0.30 in steps of 0.02, 4000 seeded replicates per cell, and a two-sided exact McNemar test at alpha 0.05, the smallest flip rate with power at least 0.80 lies between 0.10 and 0.20, and the false-alarm rate in a zero-flip control with symmetric background flips of 0.01 stays at or below 0.05.
+
+Metric: /power/min_detectable_flip_rate_at_80pct in results/964-flip-power.json.
+
+Expected: min detectable flip rate at 80 percent power for 55 items between 0.10 and 0.20; control false-alarm rate at or below 0.05.
+
+Falsifier: minimum detectable flip rate at 55 items below 0.10 or above 0.20 (or not reached on the grid), or control false-alarm rate above 0.05.
+
+Run: cargo run --locked -q --release -- power-sim --seed 7 --replicates 4000 --items 55 --rates 0.02,0.04,0.06,0.08,0.10,0.12,0.14,0.16,0.18,0.20,0.22,0.24,0.26,0.28,0.30 --background 0.01 --alpha 0.05 --out results/964-flip-power.json

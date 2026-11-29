@@ -9,6 +9,7 @@ pub mod cachesim;
 pub mod flipsim;
 pub mod hashsim;
 pub mod importers;
+pub mod powersim;
 pub mod shapesim;
 
 use serde::{Deserialize, Serialize};

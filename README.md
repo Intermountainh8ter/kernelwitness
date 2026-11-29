@@ -66,6 +66,13 @@ version differs.
   0.0 max_abs_logit_diff in the same-order control (hypothesis: rate below
   0.01, control zero, met). Synthetic data only.
 
+- CLI: `kernelwitness power-sim`, a seeded simulation of the power of an exact
+  paired (McNemar) test to detect a planted one-directional label flip rate on
+  a 55-item set. Result `results/964-flip-power.json`:
+  min_detectable_flip_rate_at_80pct 0.16 and control false_alarm_rate 0.00025
+  (hypothesis: between 0.10 and 0.20, control at or below 0.05, met). Synthetic
+  data only.
+
 Not in this commit (openly tracked):
 
 - Ten canonical kernels: matmul (bf16/fp16/fp8), SDPA, RMS-norm,

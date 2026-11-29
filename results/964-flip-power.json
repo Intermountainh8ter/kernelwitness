@@ -1,0 +1,90 @@
+{
+  "alpha": 0.05,
+  "background": 0.01,
+  "control": {
+    "false_alarm_rate": 0.00025
+  },
+  "items": 55,
+  "power": {
+    "grid": [
+      {
+        "power": 0.004,
+        "rate": 0.02
+      },
+      {
+        "power": 0.03975,
+        "rate": 0.04
+      },
+      {
+        "power": 0.12575,
+        "rate": 0.06
+      },
+      {
+        "power": 0.25975,
+        "rate": 0.08
+      },
+      {
+        "power": 0.42675,
+        "rate": 0.1
+      },
+      {
+        "power": 0.56725,
+        "rate": 0.12
+      },
+      {
+        "power": 0.70475,
+        "rate": 0.14
+      },
+      {
+        "power": 0.807,
+        "rate": 0.16
+      },
+      {
+        "power": 0.8805,
+        "rate": 0.18
+      },
+      {
+        "power": 0.93,
+        "rate": 0.2
+      },
+      {
+        "power": 0.9585,
+        "rate": 0.22
+      },
+      {
+        "power": 0.9815,
+        "rate": 0.24
+      },
+      {
+        "power": 0.98625,
+        "rate": 0.26
+      },
+      {
+        "power": 0.99375,
+        "rate": 0.28
+      },
+      {
+        "power": 0.99625,
+        "rate": 0.3
+      }
+    ],
+    "min_detectable_flip_rate_at_80pct": 0.16
+  },
+  "provenance": {
+    "command": "target/release/kernelwitness power-sim --seed 7 --replicates 4000 --items 55 --rates 0.02,0.04,0.06,0.08,0.10,0.12,0.14,0.16,0.18,0.20,0.22,0.24,0.26,0.28,0.30 --background 0.01 --alpha 0.05 --out results/964-flip-power.json",
+    "data_sources": [
+      {
+        "license": "MIT (own code, no external data)",
+        "url": "synthetic: seeded xorshift PRNG inside the component"
+      }
+    ],
+    "hardware": "linux-x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T16:25:38Z",
+    "wall_s": 0.027604034
+  },
+  "replicates": 4000,
+  "seed": 7
+}
