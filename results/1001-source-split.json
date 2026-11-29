@@ -1,0 +1,48 @@
+{
+  "batch_invariant": {
+    "batch_fired": 0,
+    "flip_rate": 0.0527,
+    "flips": 1054,
+    "seed_fired": 620,
+    "template_fired": 446
+  },
+  "batch_share_of_flips": 0.18755477651183172,
+  "control": {
+    "batch_fired": 0,
+    "flip_rate": 0.0,
+    "flips": 0,
+    "seed_fired": 0,
+    "template_fired": 0
+  },
+  "control_flips": 0,
+  "full": {
+    "batch_fired": 214,
+    "flip_rate": 0.05705,
+    "flips": 1141,
+    "seed_fired": 565,
+    "template_fired": 384
+  },
+  "p_batch": 0.01,
+  "p_seed": 0.03,
+  "p_template": 0.02,
+  "prompts": 20000,
+  "provenance": {
+    "command": "target/release/kernelwitness source-split --seed 7 --prompts 20000 --p-batch 0.01 --p-seed 0.03 --p-template 0.02 --out results/1001-source-split.json",
+    "data_sources": [
+      {
+        "license": "MIT (own code, no external data)",
+        "url": "synthetic: seeded xorshift PRNG inside the component"
+      }
+    ],
+    "hardware": "linux-x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T19:37:56Z",
+    "wall_s": 0.001076768
+  },
+  "residual_flip_rate_batch_invariant": 0.0527,
+  "seed": 7,
+  "seed_share_of_flips": 0.49517966695880805,
+  "template_share_of_flips": 0.33654688869412797
+}

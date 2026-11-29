@@ -15,6 +15,7 @@ pub mod marginsim;
 pub mod nsweep;
 pub mod powersim;
 pub mod shapesim;
+pub mod sourcesplit;
 
 use serde::{Deserialize, Serialize};
 

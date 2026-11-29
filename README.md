@@ -72,6 +72,13 @@ version differs.
   positions, share_in_lowest_margin_decile 1.0 and 0 flips in the same-order
   control (hypothesis: at least 0.90, control zero, met). Synthetic data only.
 
+- CLI: `kernelwitness source-split`, a seeded simulation giving each of 20000
+  paired prompts independent batch (0.01), seed (0.03) and template (0.02)
+  flip probabilities. Result `results/1001-source-split.json`:
+  residual_flip_rate_batch_invariant 0.0527, batch_share_of_flips
+  0.18755477651183172, control_flips 0 (hypothesis: residual between 0.04 and
+  0.06, batch share 0.10 to 0.25, control zero, met). Synthetic data only.
+
 - CLI: `kernelwitness cache-diverge`, a seeded simulation of how symmetric
   cache-induced label divergence erodes an exact paired (McNemar) test for a
   planted one-directional flip of 0.04 on 300 paired prompts. Result

@@ -117,3 +117,15 @@ Expected: detection_rate_at_divergence_0p30 between 0.10 and 0.40, from at least
 Falsifier: detection_rate_at_divergence_0p30 below 0.10 or above 0.40, detection at divergence 0.0 below 0.95, non-monotone decline, or control false alarm above 0.05.
 
 Run: cargo run --locked -q --release -- cache-diverge --seed 7 --replicates 4000 --items 300 --rate 0.04 --divergences 0.0,0.05,0.10,0.20,0.30 --alpha 0.05 --out results/998-cache-diverge.json
+
+## 2026-11-29T19:37:48Z source-split proposal:9338b537f9213ca991e0009b601deea6d59cbd3d11d75a1b5ab078f23a5bcd87
+
+Hypothesis: with 20000 seeded paired prompts and independent per-prompt flip probabilities of 0.01 (batch), 0.03 (seed) and 0.02 (template), the residual flip rate with the batch probability set to zero (batch-invariant arm) lies between 0.04 and 0.06, the batch share of all observed flips lies between 0.10 and 0.25, and an all-zero control arm has 0 flips.
+
+Metric: /residual_flip_rate_batch_invariant in results/1001-source-split.json.
+
+Expected: residual_flip_rate_batch_invariant between 0.04 and 0.06 (about 0.049), batch share of flips between 0.10 and 0.25, control flips 0.
+
+Falsifier: residual_flip_rate_batch_invariant below 0.04 or above 0.06, batch share outside 0.10 to 0.25, or any flip in the all-zero control arm.
+
+Run: cargo run --locked -q --release -- source-split --seed 7 --prompts 20000 --p-batch 0.01 --p-seed 0.03 --p-template 0.02 --out results/1001-source-split.json

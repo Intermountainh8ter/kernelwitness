@@ -195,6 +195,22 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free simulation splitting observed flips into independent
+    /// batch, seed and template sources.
+    SourceSplit {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 20000)]
+        prompts: usize,
+        #[arg(long)]
+        p_batch: f64,
+        #[arg(long)]
+        p_seed: f64,
+        #[arg(long)]
+        p_template: f64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free simulation of the minimum detectable one-directional flip
     /// rate for a paired-bootstrap test at several item counts.
     BudgetSim {
@@ -572,6 +588,39 @@ fn main() -> anyhow::Result<()> {
                 .duration_since(std::time::UNIX_EPOCH)?
                 .as_secs();
             let r = kernelwitness::cachediverge::simulate(seed, replicates, items, &divergences, rate, alpha);
+            let mut v = serde_json::to_value(&r)?;
+            let o = v.as_object_mut().unwrap();
+            o.insert("seed".into(), seed.into());
+            o.insert(
+                "provenance".into(),
+                serde_json::json!({
+                    "started_at": iso_utc(started),
+                    "seeds": [seed],
+                    "command": std::env::args().collect::<Vec<_>>().join(" "),
+                    "hardware": format!("{}-{} cpu, no gpu", std::env::consts::OS, std::env::consts::ARCH),
+                    "wall_s": t0.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded xorshift PRNG inside the component", "license": "MIT (own code, no external data)"}],
+                }),
+            );
+            if let Some(d) = out.parent() {
+                std::fs::create_dir_all(d)?;
+            }
+            std::fs::write(&out, serde_json::to_string_pretty(&v)? + "\n")?;
+            println!("{}", serde_json::to_string_pretty(&v)?);
+        }
+        Cmd::SourceSplit {
+            seed,
+            prompts,
+            p_batch,
+            p_seed,
+            p_template,
+            out,
+        } => {
+            let t0 = std::time::Instant::now();
+            let started = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let r = kernelwitness::sourcesplit::simulate(seed, prompts, p_batch, p_seed, p_template);
             let mut v = serde_json::to_value(&r)?;
             let o = v.as_object_mut().unwrap();
             o.insert("seed".into(), seed.into());
