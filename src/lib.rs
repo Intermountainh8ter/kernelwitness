@@ -9,6 +9,7 @@ pub mod cachesim;
 pub mod flipsim;
 pub mod hashsim;
 pub mod importers;
+pub mod marginsim;
 pub mod powersim;
 pub mod shapesim;
 

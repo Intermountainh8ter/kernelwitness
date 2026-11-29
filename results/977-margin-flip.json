@@ -1,0 +1,57 @@
+{
+  "chunk_hit": 16,
+  "chunk_miss": 48,
+  "control": {
+    "flips": 0,
+    "flips_by_decile": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "rate_overall": 0.0,
+    "share_in_lowest_margin_decile": null
+  },
+  "flip": {
+    "flips": 78,
+    "flips_by_decile": [
+      78,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "rate_overall": 0.00039,
+    "share_in_lowest_margin_decile": 1.0
+  },
+  "gap_mean": 0.01,
+  "hidden": 1024,
+  "positions": 200000,
+  "provenance": {
+    "command": "target/release/kernelwitness margin-sim --seed 7 --positions 200000 --hidden 1024 --gap-mean 0.01 --chunk-hit 16 --chunk-miss 48 --out results/977-margin-flip.json",
+    "data_sources": [
+      {
+        "license": "MIT (own code, no external data)",
+        "url": "synthetic: seeded xorshift PRNG inside the component"
+      }
+    ],
+    "hardware": "linux-x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T17:30:04Z",
+    "wall_s": 18.500559857
+  },
+  "seed": 7
+}

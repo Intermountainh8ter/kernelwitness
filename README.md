@@ -66,6 +66,12 @@ version differs.
   0.0 max_abs_logit_diff in the same-order control (hypothesis: rate below
   0.01, control zero, met). Synthetic data only.
 
+- CLI: `kernelwitness margin-sim`, a seeded simulation that bins argmax flips
+  between two f32 accumulation orders (chunks of 16 and 48) by logit-gap
+  decile. Result `results/977-margin-flip.json`: 78 flips of 200000
+  positions, share_in_lowest_margin_decile 1.0 and 0 flips in the same-order
+  control (hypothesis: at least 0.90, control zero, met). Synthetic data only.
+
 - CLI: `kernelwitness power-sim`, a seeded simulation of the power of an exact
   paired (McNemar) test to detect a planted one-directional label flip rate on
   a 55-item set. Result `results/964-flip-power.json`:

@@ -69,3 +69,15 @@ Expected: min detectable flip rate at 80 percent power for 55 items between 0.10
 Falsifier: minimum detectable flip rate at 55 items below 0.10 or above 0.20 (or not reached on the grid), or control false-alarm rate above 0.05.
 
 Run: cargo run --locked -q --release -- power-sim --seed 7 --replicates 4000 --items 55 --rates 0.02,0.04,0.06,0.08,0.10,0.12,0.14,0.16,0.18,0.20,0.22,0.24,0.26,0.28,0.30 --background 0.01 --alpha 0.05 --out results/964-flip-power.json
+
+## 2026-11-29T17:29:58Z margin-flip proposal:ef887d54155f111b6d7eda8a15b8c689672d91e1c3922232081c5dade8f4c11c
+
+Hypothesis: with exponential logit gaps (mean 0.01) and two accumulation orders (chunks 16 vs 48, hidden 1024), at least 0.90 of all argmax flips fall in the lowest gap decile (deciles of the exponential gap distribution), and the same-order control has zero flips.
+
+Metric: /flip/share_in_lowest_margin_decile in results/977-margin-flip.json.
+
+Expected: share of flips in the lowest margin decile at least 0.90; control flips equal 0.
+
+Falsifier: share of flips in the lowest margin decile below 0.90, any control flip, or fewer than 10 flips in total (metric undefined).
+
+Run: cargo run --locked -q --release -- margin-sim --seed 7 --positions 200000 --hidden 1024 --gap-mean 0.01 --chunk-hit 16 --chunk-miss 48 --out results/977-margin-flip.json
