@@ -79,6 +79,14 @@ version differs.
   (hypothesis: between 0.10 and 0.20, control at or below 0.05, met). Synthetic
   data only.
 
+- CLI: `kernelwitness n-sweep`, a seeded simulation of exact McNemar detection
+  against the number of paired prompts at a planted one-directional flip rate
+  of 0.02 over symmetric background 0.01. Result `results/997-n-sweep.json`:
+  detection_rate_at_n_300 0.31825, detection_rate_at_n_55 0.004, detection
+  0.8725 at n=1000 and control_false_alarm_rate_max 0.03125 (hypothesis:
+  detection at n=300 between 0.40 and 0.90, **not met**: 0.31825 is below
+  0.40; the other conditions held). Synthetic data only.
+
 Not in this commit (openly tracked):
 
 - Ten canonical kernels: matmul (bf16/fp16/fp8), SDPA, RMS-norm,

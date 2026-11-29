@@ -11,6 +11,7 @@ pub mod flipsim;
 pub mod hashsim;
 pub mod importers;
 pub mod marginsim;
+pub mod nsweep;
 pub mod powersim;
 pub mod shapesim;
 

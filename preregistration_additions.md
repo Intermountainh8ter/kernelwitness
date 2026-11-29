@@ -93,3 +93,15 @@ Expected: min detectable flip-rate difference at 500 items between 0.02 and 0.05
 Falsifier: min_detectable_flip_diff_at_n_500 below 0.02 or above 0.05 (or not reached on the grid), or an always-agree responder row with nonzero detection rate.
 
 Run: cargo run --locked -q --release -- budget-sim --seed 7 --replicates 2000 --items 100,250,500,1000 --rates 0.01,0.015,0.02,0.025,0.03,0.035,0.04,0.045,0.05,0.06,0.07,0.08,0.09,0.10 --background 0.01 --alpha 0.05 --out results/982-budget-sim.json
+
+## 2026-11-29T19:20:03Z n-sweep proposal:8c159e453b1bd5e621a10a65f490dd10b8427ffbbebd27343dad8f3556c1af2a
+
+Hypothesis: at a planted one-directional flip rate of 0.02 with symmetric background 0.01, the exact paired test detects the flip in at least 0.40 and at most 0.90 of 4000 seeded replicates at n=300 paired prompts, detection at n=55 stays below 0.10, and the zero-rate control false-alarm rate stays at or below 0.05.
+
+Metric: /detection_rate_at_n_300 in results/997-n-sweep.json.
+
+Expected: detection_rate_at_n_300 between 0.40 and 0.90, increasing monotonically with n.
+
+Falsifier: detection_rate_at_n_300 below 0.40 or above 0.90, or detection at n=55 at or above 0.10, or control false alarm above 0.05.
+
+Run: cargo run --locked -q --release -- n-sweep --seed 7 --replicates 4000 --rate 0.02 --background 0.01 --alpha 0.05 --ns 55,100,200,300,500,1000 --out results/997-n-sweep.json

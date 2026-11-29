@@ -1,0 +1,58 @@
+{
+  "alpha": 0.05,
+  "background": 0.01,
+  "control_false_alarm_rate_max": 0.03125,
+  "detection_rate_at_n_300": 0.31825,
+  "detection_rate_at_n_55": 0.004,
+  "grid": [
+    {
+      "control_false_alarm_rate": 0.0,
+      "detection_rate": 0.004,
+      "n": 55
+    },
+    {
+      "control_false_alarm_rate": 0.00025,
+      "detection_rate": 0.0355,
+      "n": 100
+    },
+    {
+      "control_false_alarm_rate": 0.00475,
+      "detection_rate": 0.17775,
+      "n": 200
+    },
+    {
+      "control_false_alarm_rate": 0.0125,
+      "detection_rate": 0.31825,
+      "n": 300
+    },
+    {
+      "control_false_alarm_rate": 0.02275,
+      "detection_rate": 0.54575,
+      "n": 500
+    },
+    {
+      "control_false_alarm_rate": 0.03125,
+      "detection_rate": 0.8725,
+      "n": 1000
+    }
+  ],
+  "monotone_in_n": true,
+  "provenance": {
+    "command": "target/release/kernelwitness n-sweep --seed 7 --replicates 4000 --rate 0.02 --background 0.01 --alpha 0.05 --ns 55,100,200,300,500,1000 --out results/997-n-sweep.json",
+    "data_sources": [
+      {
+        "license": "MIT (own code, no external data)",
+        "url": "synthetic: seeded xorshift PRNG inside the component"
+      }
+    ],
+    "hardware": "linux-x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T19:20:11Z",
+    "wall_s": 0.063607022
+  },
+  "rate": 0.02,
+  "replicates": 4000,
+  "seed": 7
+}
