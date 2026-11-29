@@ -1,0 +1,291 @@
+{
+  "alpha": 0.05,
+  "background": 0.01,
+  "bootstrap_resamples": 200,
+  "provenance": {
+    "command": "target/release/kernelwitness budget-sim --seed 7 --replicates 2000 --items 100,250,500,1000 --rates 0.01,0.015,0.02,0.025,0.03,0.035,0.04,0.045,0.05,0.06,0.07,0.08,0.09,0.10 --background 0.01 --alpha 0.05 --out results/982-budget-sim.json",
+    "data_sources": [
+      {
+        "license": "MIT (own code, no external data)",
+        "url": "synthetic: seeded xorshift PRNG inside the component"
+      }
+    ],
+    "hardware": "linux-x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T17:52:55Z",
+    "wall_s": 49.295513681
+  },
+  "replicates": 2000,
+  "seed": 7,
+  "sizes": [
+    {
+      "always_agree_detection_rate": 0.0,
+      "coin_flip_detection_rate": 0.03,
+      "grid": [
+        {
+          "power": 0.0595,
+          "rate": 0.01
+        },
+        {
+          "power": 0.105,
+          "rate": 0.015
+        },
+        {
+          "power": 0.142,
+          "rate": 0.02
+        },
+        {
+          "power": 0.207,
+          "rate": 0.025
+        },
+        {
+          "power": 0.282,
+          "rate": 0.03
+        },
+        {
+          "power": 0.3265,
+          "rate": 0.035
+        },
+        {
+          "power": 0.3915,
+          "rate": 0.04
+        },
+        {
+          "power": 0.44,
+          "rate": 0.045
+        },
+        {
+          "power": 0.501,
+          "rate": 0.05
+        },
+        {
+          "power": 0.6165,
+          "rate": 0.06
+        },
+        {
+          "power": 0.704,
+          "rate": 0.07
+        },
+        {
+          "power": 0.773,
+          "rate": 0.08
+        },
+        {
+          "power": 0.841,
+          "rate": 0.09
+        },
+        {
+          "power": 0.904,
+          "rate": 0.1
+        }
+      ],
+      "items": 100,
+      "min_detectable_flip_diff": 0.09,
+      "zero_effect_detection_rate": 0.004
+    },
+    {
+      "always_agree_detection_rate": 0.0,
+      "coin_flip_detection_rate": 0.0275,
+      "grid": [
+        {
+          "power": 0.1505,
+          "rate": 0.01
+        },
+        {
+          "power": 0.2655,
+          "rate": 0.015
+        },
+        {
+          "power": 0.3555,
+          "rate": 0.02
+        },
+        {
+          "power": 0.47,
+          "rate": 0.025
+        },
+        {
+          "power": 0.585,
+          "rate": 0.03
+        },
+        {
+          "power": 0.6725,
+          "rate": 0.035
+        },
+        {
+          "power": 0.7745,
+          "rate": 0.04
+        },
+        {
+          "power": 0.8365,
+          "rate": 0.045
+        },
+        {
+          "power": 0.891,
+          "rate": 0.05
+        },
+        {
+          "power": 0.957,
+          "rate": 0.06
+        },
+        {
+          "power": 0.985,
+          "rate": 0.07
+        },
+        {
+          "power": 0.994,
+          "rate": 0.08
+        },
+        {
+          "power": 0.9975,
+          "rate": 0.09
+        },
+        {
+          "power": 0.999,
+          "rate": 0.1
+        }
+      ],
+      "items": 250,
+      "min_detectable_flip_diff": 0.045,
+      "zero_effect_detection_rate": 0.0275
+    },
+    {
+      "always_agree_detection_rate": 0.0,
+      "coin_flip_detection_rate": 0.032,
+      "grid": [
+        {
+          "power": 0.2435,
+          "rate": 0.01
+        },
+        {
+          "power": 0.423,
+          "rate": 0.015
+        },
+        {
+          "power": 0.6185,
+          "rate": 0.02
+        },
+        {
+          "power": 0.764,
+          "rate": 0.025
+        },
+        {
+          "power": 0.869,
+          "rate": 0.03
+        },
+        {
+          "power": 0.9385,
+          "rate": 0.035
+        },
+        {
+          "power": 0.9715,
+          "rate": 0.04
+        },
+        {
+          "power": 0.9865,
+          "rate": 0.045
+        },
+        {
+          "power": 0.9945,
+          "rate": 0.05
+        },
+        {
+          "power": 0.999,
+          "rate": 0.06
+        },
+        {
+          "power": 1.0,
+          "rate": 0.07
+        },
+        {
+          "power": 1.0,
+          "rate": 0.08
+        },
+        {
+          "power": 1.0,
+          "rate": 0.09
+        },
+        {
+          "power": 1.0,
+          "rate": 0.1
+        }
+      ],
+      "items": 500,
+      "min_detectable_flip_diff": 0.03,
+      "zero_effect_detection_rate": 0.0295
+    },
+    {
+      "always_agree_detection_rate": 0.0,
+      "coin_flip_detection_rate": 0.027,
+      "grid": [
+        {
+          "power": 0.436,
+          "rate": 0.01
+        },
+        {
+          "power": 0.7165,
+          "rate": 0.015
+        },
+        {
+          "power": 0.897,
+          "rate": 0.02
+        },
+        {
+          "power": 0.9695,
+          "rate": 0.025
+        },
+        {
+          "power": 0.995,
+          "rate": 0.03
+        },
+        {
+          "power": 1.0,
+          "rate": 0.035
+        },
+        {
+          "power": 1.0,
+          "rate": 0.04
+        },
+        {
+          "power": 1.0,
+          "rate": 0.045
+        },
+        {
+          "power": 1.0,
+          "rate": 0.05
+        },
+        {
+          "power": 1.0,
+          "rate": 0.06
+        },
+        {
+          "power": 1.0,
+          "rate": 0.07
+        },
+        {
+          "power": 1.0,
+          "rate": 0.08
+        },
+        {
+          "power": 1.0,
+          "rate": 0.09
+        },
+        {
+          "power": 1.0,
+          "rate": 0.1
+        }
+      ],
+      "items": 1000,
+      "min_detectable_flip_diff": 0.02,
+      "zero_effect_detection_rate": 0.032
+    }
+  ],
+  "summary": {
+    "max_always_agree_detection_rate": 0.0,
+    "min_detectable_flip_diff_at_n_100": 0.09,
+    "min_detectable_flip_diff_at_n_1000": 0.02,
+    "min_detectable_flip_diff_at_n_250": 0.045,
+    "min_detectable_flip_diff_at_n_500": 0.03
+  }
+}

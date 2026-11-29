@@ -92,3 +92,11 @@ Not in this commit (openly tracked):
 ## License
 
 MIT. See `LICENSE`.
+
+- CLI: `kernelwitness budget-sim`, a seeded simulation of the minimum
+  detectable one-directional flip rate for a 95 percent paired-bootstrap
+  interval at 100, 250, 500 and 1000 items, with always-agree and coin-flip
+  responder rows. Result `results/982-budget-sim.json`:
+  min_detectable_flip_diff_at_n_500 0.03 and max_always_agree_detection_rate
+  0.0 (hypothesis: between 0.02 and 0.05, always-agree 0.0, met). Synthetic
+  data only.

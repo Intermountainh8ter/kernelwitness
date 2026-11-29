@@ -81,3 +81,15 @@ Expected: share of flips in the lowest margin decile at least 0.90; control flip
 Falsifier: share of flips in the lowest margin decile below 0.90, any control flip, or fewer than 10 flips in total (metric undefined).
 
 Run: cargo run --locked -q --release -- margin-sim --seed 7 --positions 200000 --hidden 1024 --gap-mean 0.01 --chunk-hit 16 --chunk-miss 48 --out results/977-margin-flip.json
+
+## 2026-11-29T17:52:21Z budget-sim proposal:fe5384dcdd8f0d69a3dadd325f675fc443a623d63d4b489eaa79eeeff6a36b30
+
+Hypothesis: with 500 items, symmetric background flips of 0.01, a planted one-directional flip rate swept from 0.01 to 0.10, 2000 seeded replicates per cell and a 95 percent paired-bootstrap interval excluding zero, the smallest flip rate with power at least 0.80 lies between 0.02 and 0.05, and the always-agree responder row never detects a planted effect.
+
+Metric: /summary/min_detectable_flip_diff_at_n_500 in results/982-budget-sim.json.
+
+Expected: min detectable flip-rate difference at 500 items between 0.02 and 0.05; always-agree detection rate 0.0.
+
+Falsifier: min_detectable_flip_diff_at_n_500 below 0.02 or above 0.05 (or not reached on the grid), or an always-agree responder row with nonzero detection rate.
+
+Run: cargo run --locked -q --release -- budget-sim --seed 7 --replicates 2000 --items 100,250,500,1000 --rates 0.01,0.015,0.02,0.025,0.03,0.035,0.04,0.045,0.05,0.06,0.07,0.08,0.09,0.10 --background 0.01 --alpha 0.05 --out results/982-budget-sim.json
