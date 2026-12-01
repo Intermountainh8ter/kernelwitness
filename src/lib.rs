@@ -14,6 +14,7 @@ pub mod importers;
 pub mod marginsim;
 pub mod nsweep;
 pub mod powersim;
+pub mod rolloutlabel;
 pub mod shapesim;
 pub mod sourcesplit;
 

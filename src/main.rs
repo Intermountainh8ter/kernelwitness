@@ -197,6 +197,22 @@ enum Cmd {
     },
     /// Model-free simulation splitting observed flips into independent
     /// batch, seed and template sources.
+    RolloutLabel {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 20000)]
+        rollouts: usize,
+        #[arg(long, default_value_t = 200)]
+        tokens: usize,
+        #[arg(long)]
+        p_diverge: f64,
+        #[arg(long)]
+        label_window: usize,
+        #[arg(long)]
+        p_label_change: f64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     SourceSplit {
         #[arg(long, default_value_t = 7)]
         seed: u64,
@@ -621,6 +637,40 @@ fn main() -> anyhow::Result<()> {
                 .duration_since(std::time::UNIX_EPOCH)?
                 .as_secs();
             let r = kernelwitness::sourcesplit::simulate(seed, prompts, p_batch, p_seed, p_template);
+            let mut v = serde_json::to_value(&r)?;
+            let o = v.as_object_mut().unwrap();
+            o.insert("seed".into(), seed.into());
+            o.insert(
+                "provenance".into(),
+                serde_json::json!({
+                    "started_at": iso_utc(started),
+                    "seeds": [seed],
+                    "command": std::env::args().collect::<Vec<_>>().join(" "),
+                    "hardware": format!("{}-{} cpu, no gpu", std::env::consts::OS, std::env::consts::ARCH),
+                    "wall_s": t0.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded xorshift PRNG inside the component", "license": "MIT (own code, no external data)"}],
+                }),
+            );
+            if let Some(d) = out.parent() {
+                std::fs::create_dir_all(d)?;
+            }
+            std::fs::write(&out, serde_json::to_string_pretty(&v)? + "\n")?;
+            println!("{}", serde_json::to_string_pretty(&v)?);
+        }
+        Cmd::RolloutLabel {
+            seed,
+            rollouts,
+            tokens,
+            p_diverge,
+            label_window,
+            p_label_change,
+            out,
+        } => {
+            let t0 = std::time::Instant::now();
+            let started = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let r = kernelwitness::rolloutlabel::simulate(seed, rollouts, tokens, p_diverge, label_window, p_label_change);
             let mut v = serde_json::to_value(&r)?;
             let o = v.as_object_mut().unwrap();
             o.insert("seed".into(), seed.into());

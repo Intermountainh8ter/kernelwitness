@@ -1,0 +1,40 @@
+{
+  "arm": {
+    "label_flip_rate": 0.00405,
+    "label_flips": 81,
+    "transcript_diffs": 6635,
+    "transcript_nonrepeat_rate": 0.33175
+  },
+  "control": {
+    "label_flip_rate": 0.0,
+    "label_flips": 0,
+    "transcript_diffs": 0,
+    "transcript_nonrepeat_rate": 0.0
+  },
+  "control_label_flips": 0,
+  "control_transcript_diffs": 0,
+  "label_flip_rate": 0.00405,
+  "label_flip_to_transcript_divergence_ratio": 0.012207987942727958,
+  "label_window": 8,
+  "p_diverge": 0.002,
+  "p_label_change": 0.3,
+  "provenance": {
+    "command": "target/release/kernelwitness rollout-label --seed 7 --rollouts 20000 --tokens 200 --p-diverge 0.002 --label-window 8 --p-label-change 0.3 --out results/1430-rollout-label.json",
+    "data_sources": [
+      {
+        "license": "MIT (own code, no external data)",
+        "url": "synthetic: seeded xorshift PRNG inside the component"
+      }
+    ],
+    "hardware": "linux-x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T23:30:29Z",
+    "wall_s": 0.018913555
+  },
+  "rollouts": 20000,
+  "seed": 7,
+  "tokens": 200,
+  "transcript_nonrepeat_rate": 0.33175
+}

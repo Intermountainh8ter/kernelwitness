@@ -129,3 +129,15 @@ Expected: residual_flip_rate_batch_invariant between 0.04 and 0.06 (about 0.049)
 Falsifier: residual_flip_rate_batch_invariant below 0.04 or above 0.06, batch share outside 0.10 to 0.25, or any flip in the all-zero control arm.
 
 Run: cargo run --locked -q --release -- source-split --seed 7 --prompts 20000 --p-batch 0.01 --p-seed 0.03 --p-template 0.02 --out results/1001-source-split.json
+
+## 2026-12-01T23:30:03Z rollout-label proposal:31ff388f582a6a0c4aa417ac92460fbe58e21a7aa8aff4891bd12bc301145cc8
+
+Hypothesis: with 20000 seeded paired rollouts of 200 tokens, an independent per-token divergence probability of 0.002 between cache-hit and cache-miss accumulation orders, a label decided by the first 8 tokens that changes with probability 0.3 given a divergence there, the transcript non-repeat rate lies between 0.28 and 0.38, the label flip rate lies between 0.002 and 0.009, the ratio of label flip rate to transcript non-repeat rate lies between 0.005 and 0.03, and a zero-divergence control has 0 transcript differences and 0 label flips.
+
+Metric: /label_flip_to_transcript_divergence_ratio in results/1430-rollout-label.json.
+
+Expected: label_flip_to_transcript_divergence_ratio between 0.005 and 0.03 (about 0.014), transcript non-repeat rate about 0.33, control zero.
+
+Falsifier: ratio below 0.005 or above 0.03, transcript non-repeat rate outside 0.28 to 0.38, label flip rate outside 0.002 to 0.009, or any difference in the zero-divergence control.
+
+Run: cargo run --locked -q --release -- rollout-label --seed 7 --rollouts 20000 --tokens 200 --p-diverge 0.002 --label-window 8 --p-label-change 0.3 --out results/1430-rollout-label.json

@@ -79,6 +79,15 @@ version differs.
   0.18755477651183172, control_flips 0 (hypothesis: residual between 0.04 and
   0.06, batch share 0.10 to 0.25, control zero, met). Synthetic data only.
 
+- CLI: `kernelwitness rollout-label`, a seeded simulation of 20000 greedy
+  rollouts of 200 tokens with a per-token divergence probability of 0.002
+  and a label decided in the first 8 tokens. Result
+  `results/1430-rollout-label.json`: transcript_nonrepeat_rate 0.33175,
+  label_flip_rate 0.00405, label_flip_to_transcript_divergence_ratio
+  0.012207987942727958, and 0 transcript differences and 0 label flips in
+  the zero-divergence control (hypothesis: ratio between 0.005 and 0.03,
+  met). Synthetic data only.
+
 - CLI: `kernelwitness cache-diverge`, a seeded simulation of how symmetric
   cache-induced label divergence erodes an exact paired (McNemar) test for a
   planted one-directional flip of 0.04 on 300 paired prompts. Result
