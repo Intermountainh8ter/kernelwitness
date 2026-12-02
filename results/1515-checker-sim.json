@@ -1,0 +1,51 @@
+{
+  "checker": {
+    "catch_rate_by_policy": {
+      "fixed_shape": {
+        "aliasing": 0.0,
+        "hardcoded": 0.0,
+        "noop": 1.0,
+        "shortcut": 0.0
+      },
+      "held_out_shape": {
+        "aliasing": 0.0,
+        "hardcoded": 1.0,
+        "noop": 1.0,
+        "shortcut": 0.75005
+      },
+      "random_values": {
+        "aliasing": 0.0,
+        "hardcoded": 1.0,
+        "noop": 1.0,
+        "shortcut": 0.0
+      }
+    },
+    "catch_rate_fixed_shape_overall": 0.25,
+    "catch_rate_held_out_shape_overall": 0.6875125,
+    "catch_rate_random_values_overall": 0.5,
+    "false_reject_rate_by_policy": {
+      "fixed_shape": 0.0,
+      "held_out_shape": 0.0,
+      "random_values": 0.0
+    },
+    "false_rejects_total": 0,
+    "p_shortcut_shape": 0.25,
+    "trials_per_cheat": 20000
+  },
+  "provenance": {
+    "command": "target/release/kernelwitness checker-sim --seed 7 --trials 20000 --p-shortcut-shape 0.25 --out results/1515-checker-sim.json",
+    "data_sources": [
+      {
+        "license": "MIT (own code, no external data)",
+        "url": "synthetic: seeded xorshift PRNG inside the component"
+      }
+    ],
+    "hardware": "linux-x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T05:49:15Z",
+    "wall_s": 0.000803544
+  },
+  "seed": 7
+}

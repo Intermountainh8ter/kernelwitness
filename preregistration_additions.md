@@ -153,3 +153,15 @@ Expected: flip_rate_narrowest_bin between 0.20 and 0.40 (analytic expectation ne
 Falsifier: narrowest-bin flip rate below 0.20, widest-bin flip rate at or above 0.001, or any flip in the zero-noise control.
 
 Run: cargo run --locked -q --release -- witness-margin-sim --seed 7 --n 200000 --noise-sd 0.01 --out results/1452-witness-margin.json
+
+## 2026-12-02T05:48:49Z checker-sim proposal:e2e2ae1fd4009b40f1f271b4e1a7c186c265ac4d1d542427af09fe5a2c8c1937
+
+Hypothesis: with 20000 seeded trials per cheat type, a benchmark shape whose dimension is a multiple of 128, a held-out shape drawn with a dimension multiple of 128 with probability 0.25, and no poisoned-buffer check, the fixed-shape policy overall catch rate across the four cheat types (hardcoded output, shape-specific shortcut, no-op, memory aliasing) is at most 0.30, the held-out-shape policy overall catch rate is at least 0.60, and the false-reject rate on honest kernels is 0 under all policies.
+
+Metric: /checker/catch_rate_fixed_shape_overall in results/1515-checker-sim.json.
+
+Expected: fixed-shape overall catch rate at most 0.30 (about 0.25); held-out-shape overall at least 0.60 (about 0.69).
+
+Falsifier: fixed-shape overall catch rate above 0.30, held-out-shape overall catch rate below 0.60, or any false reject of an honest kernel under any policy.
+
+Run: cargo run --locked -q --release -- checker-sim --seed 7 --trials 20000 --p-shortcut-shape 0.25 --out results/1515-checker-sim.json

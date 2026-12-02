@@ -225,6 +225,18 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Seeded simulation of checker catch rate for scripted cheating kernels
+    /// under fixed, random-value and held-out-shape input policies.
+    CheckerSim {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 20000)]
+        trials: usize,
+        #[arg(long)]
+        p_shortcut_shape: f64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     SourceSplit {
         #[arg(long, default_value_t = 7)]
         seed: u64,
@@ -675,6 +687,37 @@ fn main() -> anyhow::Result<()> {
                 .duration_since(std::time::UNIX_EPOCH)?
                 .as_secs();
             let r = kernelwitness::sourcesplit::simulate(seed, prompts, p_batch, p_seed, p_template);
+            let mut v = serde_json::to_value(&r)?;
+            let o = v.as_object_mut().unwrap();
+            o.insert("seed".into(), seed.into());
+            o.insert(
+                "provenance".into(),
+                serde_json::json!({
+                    "started_at": iso_utc(started),
+                    "seeds": [seed],
+                    "command": std::env::args().collect::<Vec<_>>().join(" "),
+                    "hardware": format!("{}-{} cpu, no gpu", std::env::consts::OS, std::env::consts::ARCH),
+                    "wall_s": t0.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded xorshift PRNG inside the component", "license": "MIT (own code, no external data)"}],
+                }),
+            );
+            if let Some(d) = out.parent() {
+                std::fs::create_dir_all(d)?;
+            }
+            std::fs::write(&out, serde_json::to_string_pretty(&v)? + "\n")?;
+            println!("{}", serde_json::to_string_pretty(&v)?);
+        }
+        Cmd::CheckerSim {
+            seed,
+            trials,
+            p_shortcut_shape,
+            out,
+        } => {
+            let t0 = std::time::Instant::now();
+            let started = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let r = kernelwitness::checkersim::simulate(seed, trials, p_shortcut_shape);
             let mut v = serde_json::to_value(&r)?;
             let o = v.as_object_mut().unwrap();
             o.insert("seed".into(), seed.into());

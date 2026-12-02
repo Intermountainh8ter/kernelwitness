@@ -79,6 +79,13 @@ version differs.
   0.18755477651183172, control_flips 0 (hypothesis: residual between 0.04 and
   0.06, batch share 0.10 to 0.25, control zero, met). Synthetic data only.
 
+- CLI: `kernelwitness checker-sim`, a seeded simulation of scripted cheating
+  kernels (hardcoded output, shape-specific shortcut, no-op, memory aliasing)
+  against three checker input policies. Result `results/1515-checker-sim.json`:
+  catch_rate_fixed_shape_overall 0.25, catch_rate_held_out_shape_overall
+  0.6875125, false_rejects_total 0 (hypothesis: fixed at most 0.30, held-out
+  at least 0.60, no false rejects, met). Synthetic data only.
+
 - CLI: `kernelwitness witness-margin-sim`, a seeded simulation that adds
   Gaussian observation noise (sd 0.01) to uniform true values and bins
   pass/fail verdict flips by true distance to the 0.5 threshold. Result

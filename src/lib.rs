@@ -7,6 +7,7 @@
 
 pub mod budgetsim;
 pub mod cachediverge;
+pub mod checkersim;
 pub mod cachesim;
 pub mod flipsim;
 pub mod hashsim;
