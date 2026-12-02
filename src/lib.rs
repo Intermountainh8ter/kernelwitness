@@ -17,6 +17,7 @@ pub mod powersim;
 pub mod rolloutlabel;
 pub mod shapesim;
 pub mod sourcesplit;
+pub mod witnessmargin;
 
 use serde::{Deserialize, Serialize};
 

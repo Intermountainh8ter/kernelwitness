@@ -1,0 +1,42 @@
+{
+  "control": {
+    "flip_rate_middle_bin": 0.0,
+    "flip_rate_narrowest_bin": 0.0,
+    "flip_rate_widest_bin": 0.0,
+    "flips_middle_bin": 0,
+    "flips_narrowest_bin": 0,
+    "flips_widest_bin": 0,
+    "n_middle_bin": 36077,
+    "n_narrowest_bin": 3987,
+    "n_widest_bin": 159936
+  },
+  "margin": {
+    "flip_rate_middle_bin": 0.008426421265626299,
+    "flip_rate_narrowest_bin": 0.3180336092299975,
+    "flip_rate_widest_bin": 0.0,
+    "flips_middle_bin": 304,
+    "flips_narrowest_bin": 1268,
+    "flips_widest_bin": 0,
+    "n_middle_bin": 36077,
+    "n_narrowest_bin": 3987,
+    "n_widest_bin": 159936
+  },
+  "n": 200000,
+  "noise_sd": 0.01,
+  "provenance": {
+    "command": "target/release/kernelwitness witness-margin-sim --seed 7 --n 200000 --noise-sd 0.01 --out results/1452-witness-margin.json",
+    "data_sources": [
+      {
+        "license": "MIT (own code, no external data)",
+        "url": "synthetic: seeded xorshift PRNG inside the component"
+      }
+    ],
+    "hardware": "linux-x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T00:59:07Z",
+    "wall_s": 0.017181515
+  },
+  "seed": 7
+}

@@ -79,6 +79,14 @@ version differs.
   0.18755477651183172, control_flips 0 (hypothesis: residual between 0.04 and
   0.06, batch share 0.10 to 0.25, control zero, met). Synthetic data only.
 
+- CLI: `kernelwitness witness-margin-sim`, a seeded simulation that adds
+  Gaussian observation noise (sd 0.01) to uniform true values and bins
+  pass/fail verdict flips by true distance to the 0.5 threshold. Result
+  `results/1452-witness-margin.json`: flip_rate_narrowest_bin
+  0.3180336092299975 (1268 flips of 3987), flip_rate_widest_bin 0.0, and 0
+  flips in the zero-noise control (hypothesis: narrowest bin between 0.20 and
+  0.40, widest below 0.001, control zero, met). Synthetic data only.
+
 - CLI: `kernelwitness rollout-label`, a seeded simulation of 20000 greedy
   rollouts of 200 tokens with a per-token divergence probability of 0.002
   and a label decided in the first 8 tokens. Result

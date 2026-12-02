@@ -141,6 +141,18 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free simulation of verdict flips by distance to a pass/fail
+    /// threshold under seeded observation noise.
+    WitnessMarginSim {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 200000)]
+        n: usize,
+        #[arg(long, default_value_t = 0.01)]
+        noise_sd: f64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free simulation of the power of an exact paired (McNemar) test
     /// against a planted one-directional label flip rate.
     PowerSim {
@@ -503,6 +515,32 @@ fn main() -> anyhow::Result<()> {
                 .as_secs();
             let r = kernelwitness::marginsim::simulate(seed, positions, hidden, gap_mean, chunk_hit, chunk_miss);
             let mut v = serde_json::json!({"positions": r.positions, "hidden": r.hidden, "gap_mean": r.gap_mean, "chunk_hit": r.chunk_hit, "chunk_miss": r.chunk_miss, "flip": r.flip, "control": r.control});
+            let o = v.as_object_mut().unwrap();
+            o.insert("seed".into(), seed.into());
+            o.insert(
+                "provenance".into(),
+                serde_json::json!({
+                    "started_at": iso_utc(started),
+                    "seeds": [seed],
+                    "command": std::env::args().collect::<Vec<_>>().join(" "),
+                    "hardware": format!("{}-{} cpu, no gpu", std::env::consts::OS, std::env::consts::ARCH),
+                    "wall_s": t0.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded xorshift PRNG inside the component", "license": "MIT (own code, no external data)"}],
+                }),
+            );
+            if let Some(d) = out.parent() {
+                std::fs::create_dir_all(d)?;
+            }
+            std::fs::write(&out, serde_json::to_string_pretty(&v)? + "\n")?;
+            println!("{}", serde_json::to_string_pretty(&v)?);
+        }
+        Cmd::WitnessMarginSim { seed, n, noise_sd, out } => {
+            let t0 = std::time::Instant::now();
+            let started = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let r = kernelwitness::witnessmargin::simulate(seed, n, noise_sd);
+            let mut v = serde_json::to_value(&r)?;
             let o = v.as_object_mut().unwrap();
             o.insert("seed".into(), seed.into());
             o.insert(

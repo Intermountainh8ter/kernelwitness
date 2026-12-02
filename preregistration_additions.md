@@ -141,3 +141,15 @@ Expected: label_flip_to_transcript_divergence_ratio between 0.005 and 0.03 (abou
 Falsifier: ratio below 0.005 or above 0.03, transcript non-repeat rate outside 0.28 to 0.38, label flip rate outside 0.002 to 0.009, or any difference in the zero-divergence control.
 
 Run: cargo run --locked -q --release -- rollout-label --seed 7 --rollouts 20000 --tokens 200 --p-diverge 0.002 --label-window 8 --p-label-change 0.3 --out results/1430-rollout-label.json
+
+## 2026-12-02T00:58:58Z witness-margin proposal:16e762cac77fedc7e2295b47f4e3d992d39e622b000d17369447ed16d39229b6
+
+Hypothesis: with true values uniform on [0,1], threshold 0.5 and seeded Gaussian observation noise sd 0.01, the verdict flip rate in the narrowest margin bin (true distance to threshold below 0.01) is at least 0.20, the flip rate in the widest bin (distance above 0.10) is below 0.001, and the zero-noise control has 0 flips.
+
+Metric: /margin/flip_rate_narrowest_bin in results/1452-witness-margin.json.
+
+Expected: flip_rate_narrowest_bin between 0.20 and 0.40 (analytic expectation near 0.32).
+
+Falsifier: narrowest-bin flip rate below 0.20, widest-bin flip rate at or above 0.001, or any flip in the zero-noise control.
+
+Run: cargo run --locked -q --release -- witness-margin-sim --seed 7 --n 200000 --noise-sd 0.01 --out results/1452-witness-margin.json
