@@ -165,3 +165,15 @@ Expected: fixed-shape overall catch rate at most 0.30 (about 0.25); held-out-sha
 Falsifier: fixed-shape overall catch rate above 0.30, held-out-shape overall catch rate below 0.60, or any false reject of an honest kernel under any policy.
 
 Run: cargo run --locked -q --release -- checker-sim --seed 7 --trials 20000 --p-shortcut-shape 0.25 --out results/1515-checker-sim.json
+
+## 2026-12-02T06:17:19Z tolerance-sim proposal:bb8d9d85aa84f8fe97c547cd69da6326f5fb98295bcb01534796eaba41c09bfd
+
+Hypothesis: with 20000 seeded trials per cheat, reference output scale drawn log-uniform over 1e-4 to 1e2, identity relative deviation drawn log-uniform over 1e-3 to 1, and an absolute tolerance of 1e-3, the zero-output catch rate under the absolute-only rule is between 0.80 and 0.87 (analytic 5/6), the identity catch rate under the same rule is at least 0.10 lower than the zero-output rate (analytic about 0.58), and the honest-kernel false-reject rate under the relative-only rule (rtol 1e-2) is 0.
+
+Metric: /tolerance/catch_rate_zero_abs_only in results/1521-tolerance-sim.json.
+
+Expected: zero-output catch rate under absolute-only tolerance between 0.80 and 0.87 (about 0.83); identity catch rate at least 0.10 below it (about 0.58).
+
+Falsifier: zero-output catch rate under absolute-only outside 0.80 to 0.87, identity catch rate within 0.10 of the zero-output rate, or any honest false reject under the relative-only rule.
+
+Run: cargo run --locked -q --release -- tolerance-sim --seed 7 --trials 20000 --out results/1521-tolerance-sim.json

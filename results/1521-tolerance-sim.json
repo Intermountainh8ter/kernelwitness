@@ -1,0 +1,53 @@
+{
+  "provenance": {
+    "command": "target/release/kernelwitness tolerance-sim --seed 7 --trials 20000 --out results/1521-tolerance-sim.json",
+    "data_sources": [
+      {
+        "license": "MIT (own code, no external data)",
+        "url": "synthetic: seeded xorshift PRNG inside the component"
+      }
+    ],
+    "hardware": "linux-x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T06:17:48Z",
+    "wall_s": 0.003787379
+  },
+  "seed": 7,
+  "tolerance": {
+    "atol": 0.001,
+    "catch_rate": {
+      "identity": {
+        "abs_only": 0.589,
+        "abs_plus_rel": 0.4327,
+        "per_dtype_abs": 0.63245,
+        "rel_only": 0.6675
+      },
+      "shape_constant": {
+        "abs_only": 0.575,
+        "abs_plus_rel": 0.56905,
+        "per_dtype_abs": 0.59255,
+        "rel_only": 0.74385
+      },
+      "zero": {
+        "abs_only": 0.83425,
+        "abs_plus_rel": 0.83345,
+        "per_dtype_abs": 0.83895,
+        "rel_only": 1.0
+      }
+    },
+    "catch_rate_identity_abs_only": 0.589,
+    "catch_rate_zero_abs_only": 0.83425,
+    "catch_rate_zero_rel_only": 1.0,
+    "false_reject_rate_by_rule": {
+      "abs_only": 0.2591,
+      "abs_plus_rel": 0.0,
+      "per_dtype_abs": 0.3206,
+      "rel_only": 0.0
+    },
+    "false_reject_rate_rel_only": 0.0,
+    "rtol": 0.01,
+    "trials_per_cheat": 20000
+  }
+}

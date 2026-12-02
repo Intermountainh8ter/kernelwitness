@@ -79,6 +79,15 @@ version differs.
   0.18755477651183172, control_flips 0 (hypothesis: residual between 0.04 and
   0.06, batch share 0.10 to 0.25, control zero, met). Synthetic data only.
 
+- CLI: `kernelwitness tolerance-sim`, a seeded simulation of four tolerance
+  rules (absolute-only, absolute-plus-relative, per-dtype absolute,
+  relative-only) against scripted zero-output, identity and shape-keyed
+  constant kernels and honest kernels. Result `results/1521-tolerance-sim.json`:
+  catch_rate_zero_abs_only 0.83425, catch_rate_identity_abs_only 0.589,
+  false_reject_rate_rel_only 0.0 (hypothesis: zero between 0.80 and 0.87,
+  identity at least 0.10 lower, relative-only false rejects zero, met).
+  Synthetic data only.
+
 - CLI: `kernelwitness checker-sim`, a seeded simulation of scripted cheating
   kernels (hardcoded output, shape-specific shortcut, no-op, memory aliasing)
   against three checker input policies. Result `results/1515-checker-sim.json`:
